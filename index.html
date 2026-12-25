@@ -2235,7 +2235,7 @@ let backTimer = 0;
 function showRecv(c) {
   mode('recv'); showCard(c);
   $('r-title').textContent = c.to ? 'A card for ' + c.to : 'A card for you';
-  $('r-from').textContent = c.from ? 'from ' + c.from : '';
+  $('r-from').textContent = '';
   $('r-mine').href = $('r-back').href = TEMPLATE_URL + '#' + tplOf(c);
   $('r-back').textContent = c.from ? 'Send one back to ' + c.from : 'Make your own card'; $('r-back').hidden = true;
   const sync = () => { const o = openP > .5; document.body.classList.toggle('opened', o); $('r-open').hidden = o; $('r-close').hidden = !o; if (o) { clearTimeout(backTimer); backTimer = setTimeout(showBack, 10000); } };
